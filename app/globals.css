@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Saarthi Brand Colors */
+  --teal: #0e8a87;
+  --teal-dark: #0b5f5c;
+  --teal-light: #d2f0ec;
+  --golden: #f2c46d;
+  --orange: #e77a2e;
+  --earth-brown: #c7a35c;
+  --sand: #f7efe5;
+
+  /* Semantic tokens */
+  --background: #f7efe5;
+  --foreground: #1a3a38;
+  --card: #ffffff;
+  --card-foreground: #1a3a38;
+  --popover: #ffffff;
+  --popover-foreground: #1a3a38;
+  --primary: #0e8a87;
+  --primary-foreground: #ffffff;
+  --secondary: #f2c46d;
+  --secondary-foreground: #1a3a38;
+  --muted: #e8ddd0;
+  --muted-foreground: #5a6b69;
+  --accent: #e77a2e;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d2e0de;
+  --input: #d2e0de;
+  --ring: #0e8a87;
+  --chart-1: #0e8a87;
+  --chart-2: #f2c46d;
+  --chart-3: #e77a2e;
+  --chart-4: #c7a35c;
+  --chart-5: #d2f0ec;
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a3a38;
+  --sidebar-primary: #0e8a87;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d2f0ec;
+  --sidebar-accent-foreground: #1a3a38;
+  --sidebar-border: #d2e0de;
+  --sidebar-ring: #0e8a87;
+}
+
+.dark {
+  --background: #0f1f1e;
+  --foreground: #f0e8df;
+  --card: #162b29;
+  --card-foreground: #f0e8df;
+  --popover: #162b29;
+  --popover-foreground: #f0e8df;
+  --primary: #14a8a4;
+  --primary-foreground: #ffffff;
+  --secondary: #f2c46d;
+  --secondary-foreground: #1a3a38;
+  --muted: #1e3735;
+  --muted-foreground: #a8b5b3;
+  --accent: #e77a2e;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #2a4542;
+  --input: #2a4542;
+  --ring: #14a8a4;
+  --chart-1: #14a8a4;
+  --chart-2: #f2c46d;
+  --chart-3: #e77a2e;
+  --chart-4: #c7a35c;
+  --chart-5: #1e3735;
+  --teal-light: #1e3735;
+  --sand: #1e3735;
+  --sidebar: #162b29;
+  --sidebar-foreground: #f0e8df;
+  --sidebar-primary: #14a8a4;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e3735;
+  --sidebar-accent-foreground: #f0e8df;
+  --sidebar-border: #2a4542;
+  --sidebar-ring: #14a8a4;
+}
+
+@theme inline {
+  --font-sans: "Nunito", "Nunito Fallback", sans-serif;
+  --font-serif: "Playfair Display", "Playfair Display Fallback", serif;
+  --font-mono: "Geist Mono", "Geist Mono Fallback", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-teal-light: var(--teal-light);
+  --color-golden: var(--golden);
+  --color-orange: var(--orange);
+  --color-earth-brown: var(--earth-brown);
+  --color-sand: var(--sand);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Animations */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Added slow spin animation for VR compass */
+.animate-spin-slow {
+  animation: spin 8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Added pulse glow animation for VR play button */
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 138, 135, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(14, 138, 135, 0.2);
+  }
+}
+
+/* 3D transform utilities for flashcard */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bounce animation for typing indicator */
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-bounce {
+  animation: bounce 0.6s infinite;
+}
+
+/* Select option dark mode styling */
+select option {
+  background-color: var(--card);
+  color: var(--card-foreground);
+}
+
+/* Added gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Added shimmer loading effect */
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--muted) 25%, var(--card) 50%, var(--muted) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
